@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import Navbar from "../components/Navbar";
 import { getTemplates, createResume } from "../services/cv.api";
-import { Sparkles, ArrowRight, Eye, Check, Layers, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import gsap from "gsap";
 import "./templates-page.scss";
 
@@ -12,7 +12,6 @@ const TemplatesPage = () => {
     const navigate = useNavigate();
     const [templates, setTemplates] = useState([]);
     const [activeCategory, setActiveCategory] = useState("All");
-    const [previewModalTemplate, setPreviewModalTemplate] = useState(null);
     const [loading, setLoading] = useState(true);
 
     const headerRef = useRef(null);
@@ -34,19 +33,19 @@ const TemplatesPage = () => {
         fetchTemplates();
     }, []);
 
-    // GSAP Stagger Animation for Cards
+    // Microdose Blur-Fade Stagger Animation
     useEffect(() => {
         if (!loading && gridRef.current) {
             const ctx = gsap.context(() => {
                 gsap.fromTo(
                     headerRef.current,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
+                    { y: 24, opacity: 0, filter: "blur(10px)" },
+                    { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.85, ease: "power3.out" }
                 );
                 gsap.fromTo(
                     ".template-card",
-                    { y: 40, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }
+                    { y: 34, opacity: 0, filter: "blur(8px)" },
+                    { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, stagger: 0.06, ease: "power3.out" }
                 );
             }, gridRef);
 
@@ -56,7 +55,6 @@ const TemplatesPage = () => {
 
     const handleSelectTemplate = async (tmpl) => {
         try {
-            // Create a new resume in DB with selected template
             const res = await createResume({
                 title: `${tmpl.title} Resume`,
                 templateId: tmpl.id,
@@ -83,21 +81,16 @@ const TemplatesPage = () => {
             <Navbar />
 
             <div className="templates-container">
-                {/* Hero Header */}
+                {/* Clean Editorial Header (No sub-badges) */}
                 <header ref={headerRef} className="templates-hero">
-                    <span className="sys-tag">
-                        <Layers size={13} />
-                        [02 // REPOSITORY]
-                    </span>
                     <h1 className="hero-title">
-                        10 High-Precision <span className="gradient-text-emerald">CV Architectures</span>
+                        10 Precision <span className="gradient-text-microdose">CV Architectures</span>
                     </h1>
                     <p className="hero-subtitle">
-                        Every template is engineered for ATS compliance, visual rhythm, and instant recruiter impact.
-                        Stored in real-time in your MongoDB Atlas cluster.
+                        Engineered for ATS clarity, typographic rhythm, and immediate recruiter impact.
                     </p>
 
-                    {/* Filter Pills */}
+                    {/* Segmented Filter Control */}
                     <div className="category-pills">
                         {CATEGORIES.map(cat => (
                             <button
@@ -111,7 +104,7 @@ const TemplatesPage = () => {
                     </div>
                 </header>
 
-                {/* Templates Grid */}
+                {/* Templates Bento Grid */}
                 <div ref={gridRef} className="templates-grid">
                     {filteredTemplates.map((tmpl) => (
                         <div key={tmpl.id} className="template-card glass-panel glass-panel-interactive">
@@ -132,26 +125,17 @@ const TemplatesPage = () => {
                                 </div>
                             </div>
 
-                            {/* Card Info */}
+                            {/* Clean Card Info (All sub-badges removed) */}
                             <div className="card-info">
                                 <div className="card-meta">
-                                    <span className="tmpl-category-tag">{tmpl.category}</span>
-                                    <span className="tmpl-popularity">{tmpl.popularity}% Match Score</span>
+                                    <span className="tmpl-category-text">{tmpl.category}</span>
+                                    <span className="tmpl-popularity">{tmpl.popularity}% ATS Fit</span>
                                 </div>
 
                                 <h3 className="tmpl-title">{tmpl.title}</h3>
                                 <p className="tmpl-desc">{tmpl.description}</p>
 
-                                {/* Badges */}
-                                <div className="tmpl-badges">
-                                    {(tmpl.badges || []).map((badge, i) => (
-                                        <span key={i} className="badge-chip">
-                                            <Check size={11} /> {badge}
-                                        </span>
-                                    ))}
-                                </div>
-
-                                {/* Color Scheme Preview */}
+                                {/* Color Swatches + Font */}
                                 <div className="color-palette-dots">
                                     <span style={{ background: tmpl.theme?.primaryColor }} className="palette-dot" title="Primary Color" />
                                     <span style={{ background: tmpl.theme?.secondaryColor }} className="palette-dot" title="Secondary Color" />

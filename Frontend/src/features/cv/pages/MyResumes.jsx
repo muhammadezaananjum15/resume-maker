@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router";
 import Navbar from "../components/Navbar";
 import { getUserResumes, deleteResume, duplicateResume, createResume } from "../services/cv.api";
-import { FileText, Plus, Trash2, Copy, ExternalLink, Calendar, Database, Sparkles } from "lucide-react";
+import { FileText, Plus, Trash2, Copy, ExternalLink, Calendar, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import "./my-resumes.scss";
 
@@ -33,8 +33,8 @@ const MyResumes = () => {
         if (!loading && resumes.length > 0) {
             gsap.fromTo(
                 ".resume-doc-card",
-                { y: 30, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }
+                { y: 28, opacity: 0, filter: "blur(8px)" },
+                { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, stagger: 0.07, ease: "power3.out" }
             );
         }
     }, [loading, resumes.length]);
@@ -87,41 +87,37 @@ const MyResumes = () => {
             <div className="resumes-content-wrap">
                 <header className="resumes-header">
                     <div>
-                        <span className="sys-tag">
-                            <Database size={13} />
-                            [03 // MONGODB ATLAS CLUSTER]
-                        </span>
                         <h1 className="header-title">
-                            My Saved <span className="gradient-text-emerald">Resumes</span>
+                            My Saved <span className="gradient-text-microdose">Resumes</span>
                         </h1>
                         <p className="header-subtitle">
-                            Every modification is persistent and synchronized directly with your MongoDB database (resume-001).
+                            Every resume is synchronized and stored in your workspace.
                         </p>
                     </div>
 
                     <button onClick={handleCreateNew} className="btn-primary">
                         <Plus size={16} />
-                        <span>Create New Resume</span>
+                        <span>New Resume</span>
                     </button>
                 </header>
 
                 {loading ? (
                     <div className="resumes-loading-state">
                         <div className="spinner"></div>
-                        <p>Querying MongoDB documents...</p>
+                        <p>Loading resumes...</p>
                     </div>
                 ) : resumes.length === 0 ? (
                     <div className="empty-resumes-card glass-panel">
-                        <FileText size={48} className="empty-icon" />
-                        <h2>No Resumes in Database Yet</h2>
-                        <p>Launch the studio with sample data or explore 10 custom designed templates.</p>
+                        <FileText size={44} className="empty-icon" />
+                        <h2>No resumes yet</h2>
+                        <p>Launch the studio with sample data or explore 10 custom-designed architectures.</p>
                         <div className="empty-actions">
                             <button onClick={handleCreateNew} className="btn-primary">
                                 <Sparkles size={16} />
-                                <span>Create Your First Resume</span>
+                                <span>Create First Resume</span>
                             </button>
                             <Link to="/templates" className="btn-secondary">
-                                Browse 10 Templates
+                                Browse Templates
                             </Link>
                         </div>
                     </div>
@@ -134,7 +130,7 @@ const MyResumes = () => {
                                 className="resume-doc-card glass-panel glass-panel-interactive"
                             >
                                 <div className="doc-card-top">
-                                    <span className="doc-template-pill">{doc.templateId || "obsidian-minimalist"}</span>
+                                    <span className="doc-template-label">{doc.templateId || "obsidian-minimalist"}</span>
                                     <div className="doc-card-actions">
                                         <button
                                             onClick={(e) => handleDuplicate(doc._id, e)}

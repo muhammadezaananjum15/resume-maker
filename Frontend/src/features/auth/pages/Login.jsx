@@ -1,16 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router';
 import "../auth.form.scss";
 import { useAuth } from '../hooks/useAuth';
-import { Sparkles, LogIn, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import gsap from 'gsap';
 
 const Login = () => {
     const { loading, handleLogin } = useAuth();
     const navigate = useNavigate();
+    const cardRef = useRef(null);
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [errorMsg, setErrorMsg] = useState("");
+
+    useEffect(() => {
+        if (cardRef.current) {
+            gsap.fromTo(
+                cardRef.current,
+                { y: 24, opacity: 0, scale: 0.98, filter: "blur(10px)" },
+                { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }
+            );
+        }
+    }, [loading]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -27,7 +39,7 @@ const Login = () => {
         return (
             <main className="auth-page bg-grid-pattern">
                 <div className="auth-form-card" style={{ textAlign: "center" }}>
-                    <h1>Connecting to Synapse...</h1>
+                    <h1>Connecting...</h1>
                 </div>
             </main>
         );
@@ -35,25 +47,21 @@ const Login = () => {
 
     return (
         <main className="auth-page bg-grid-pattern">
-            <div className="auth-form-card">
+            <div ref={cardRef} className="auth-form-card">
                 <div className="auth-card-header">
-                    <span className="auth-brand-pill">
-                        <Sparkles size={13} />
-                        SYNAPSE // STUDIO
-                    </span>
-                    <h1>Welcome Back</h1>
-                    <p>Enter your credentials to access your CVs and interview drills.</p>
+                    <h1>Welcome back</h1>
+                    <p>Sign in to access your CVs and interview strategy.</p>
                 </div>
 
                 {errorMsg && (
-                    <div style={{ padding: "10px", background: "rgba(239, 68, 68, 0.15)", border: "1px solid rgba(239, 68, 68, 0.3)", borderRadius: "8px", color: "#f87171", fontSize: "0.85rem", textAlign: "center" }}>
+                    <div className="auth-error-banner">
                         {errorMsg}
                     </div>
                 )}
 
                 <form onSubmit={handleSubmit}>
                     <div className="input-group">
-                        <label htmlFor="email">Email Address</label>
+                        <label htmlFor="email">Email address</label>
                         <input
                             onChange={(e) => setEmail(e.target.value)}
                             value={email}
@@ -83,7 +91,7 @@ const Login = () => {
                 </form>
 
                 <p className="auth-switch-prompt">
-                    Don't have an account? <Link to={"/register"}>Create Account</Link>
+                    Don't have an account? <Link to={"/register"}>Create one</Link>
                 </p>
             </div>
         </main>

@@ -5,7 +5,7 @@ import ResumeEditor from "../components/ResumeEditor";
 import ResumePreview from "../components/ResumePreview";
 import { getResumeById, createResume, updateResume, getTemplates } from "../services/cv.api";
 import { SAMPLE_RESUME } from "../services/sampleResume";
-import { Save, Check, Cloud, Sparkles, AlertCircle } from "lucide-react";
+import { Save, Check } from "lucide-react";
 import confetti from "canvas-confetti";
 import gsap from "gsap";
 import "./cv-studio.scss";
@@ -49,18 +49,18 @@ const CvStudio = () => {
         init();
     }, [id]);
 
-    // GSAP Entrance Animation
+    // Microdose Blur-Fade Entrance Animation
     useEffect(() => {
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 editorColRef.current,
-                { opacity: 0, x: -30 },
-                { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }
+                { opacity: 0, y: 24, filter: "blur(8px)" },
+                { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }
             );
             gsap.fromTo(
                 previewColRef.current,
-                { opacity: 0, x: 30 },
-                { opacity: 1, x: 0, duration: 0.8, delay: 0.15, ease: "power3.out" }
+                { opacity: 0, y: 28, filter: "blur(8px)" },
+                { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, delay: 0.12, ease: "power3.out" }
             );
         }, studioRef);
 
@@ -117,14 +117,10 @@ const CvStudio = () => {
         <div ref={studioRef} className="cv-studio-page bg-grid-pattern">
             <Navbar />
 
-            {/* Studio Action Sub-header */}
+            {/* Clean Studio Action Sub-header (No sub-badges, no noisy marquee) */}
             <div className="studio-subbar no-print">
                 <div className="subbar-content">
                     <div className="subbar-left">
-                        <span className="sys-tag">
-                            <Cloud size={13} />
-                            {currentDocId ? "DB SYNCED" : "DRAFT READY"}
-                        </span>
                         <h2 className="studio-doc-name">{resume.title || "Untitled Resume"}</h2>
                     </div>
 
@@ -135,35 +131,20 @@ const CvStudio = () => {
                             className={`btn-primary ${savedSuccess ? "btn-saved" : ""}`}
                         >
                             {saving ? (
-                                <span>Saving to DB...</span>
+                                <span>Saving...</span>
                             ) : savedSuccess ? (
                                 <>
                                     <Check size={16} />
-                                    <span>Saved in DB!</span>
+                                    <span>Saved</span>
                                 </>
                             ) : (
                                 <>
                                     <Save size={16} />
-                                    <span>Save to Database</span>
+                                    <span>Save Resume</span>
                                 </>
                             )}
                         </button>
                     </div>
-                </div>
-            </div>
-
-            {/* Marquee Ticker GSAP style */}
-            <div className="ticker-wrap no-print">
-                <div className="ticker-content">
-                    <span><span className="dot"></span> 10 DYNAMIC CV TEMPLATES</span>
-                    <span><span className="dot"></span> LIVE MONGODB STORAGE</span>
-                    <span><span className="dot"></span> 100% ATS COMPATIBLE</span>
-                    <span><span className="dot"></span> REAL-TIME VECTOR PREVIEW</span>
-                    <span><span className="dot"></span> EXPORT HIGH-RES A4 PDF</span>
-                    <span><span className="dot"></span> 10 DYNAMIC CV TEMPLATES</span>
-                    <span><span className="dot"></span> LIVE MONGODB STORAGE</span>
-                    <span><span className="dot"></span> 100% ATS COMPATIBLE</span>
-                    <span><span className="dot"></span> REAL-TIME VECTOR PREVIEW</span>
                 </div>
             </div>
 

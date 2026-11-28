@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import { useAuth } from "../../auth/hooks/useAuth";
-import { Sparkles, FileText, LayoutGrid, BrainCircuit, FolderArchive, LogOut, Database, User } from "lucide-react";
+import { Sparkles, FileText, LayoutGrid, BrainCircuit, FolderArchive, LogOut, User } from "lucide-react";
 import gsap from "gsap";
 import "./navbar.scss";
 
@@ -14,40 +14,29 @@ const Navbar = () => {
         if (navRef.current) {
             gsap.fromTo(
                 navRef.current,
-                { y: -30, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
+                { y: -16, opacity: 0, filter: "blur(8px)" },
+                { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "power3.out" }
             );
         }
     }, []);
 
     const navLinks = [
-        { path: "/cv-studio", label: "CV Studio", icon: <FileText size={16} /> },
-        { path: "/templates", label: "10 Templates", icon: <LayoutGrid size={16} /> },
-        { path: "/my-resumes", label: "My Resumes", icon: <FolderArchive size={16} /> },
-        { path: "/", label: "AI Interview Coach", icon: <BrainCircuit size={16} /> },
+        { path: "/cv-studio", label: "CV Studio", icon: <FileText size={15} /> },
+        { path: "/templates", label: "Templates", icon: <LayoutGrid size={15} /> },
+        { path: "/my-resumes", label: "My Resumes", icon: <FolderArchive size={15} /> },
+        { path: "/", label: "Interview Coach", icon: <BrainCircuit size={15} /> },
     ];
 
     return (
         <header ref={navRef} className="site-navbar no-print">
             <div className="navbar-container">
-                {/* Brand / Logo */}
+                {/* Clean Brand Wordmark (No sub-badges) */}
                 <Link to="/cv-studio" className="navbar-brand">
                     <div className="brand-icon-wrap">
-                        <Sparkles size={18} className="brand-icon" />
-                        <span className="brand-glow"></span>
+                        <Sparkles size={16} className="brand-icon" />
                     </div>
-                    <div className="brand-text">
-                        <span className="brand-title">SYNAPSE</span>
-                        <span className="brand-badge">CV // STUDIO</span>
-                    </div>
+                    <span className="brand-title">ResumeMaker</span>
                 </Link>
-
-                {/* MongoDB Status Indicator */}
-                <div className="db-status-pill">
-                    <Database size={13} className="db-icon" />
-                    <span className="status-dot"></span>
-                    <span className="status-label">MongoDB: <span className="highlight-db">resume-001</span></span>
-                </div>
 
                 {/* Navigation links */}
                 <nav className="navbar-links">
@@ -61,7 +50,6 @@ const Navbar = () => {
                             >
                                 <span className="nav-item-icon">{link.icon}</span>
                                 <span>{link.label}</span>
-                                {isActive && <span className="nav-item-indicator" />}
                             </Link>
                         );
                     })}
@@ -71,19 +59,19 @@ const Navbar = () => {
                 <div className="navbar-actions">
                     {user ? (
                         <div className="user-profile-menu">
-                            <div className="user-avatar-badge">
+                            <div className="user-avatar-chip">
                                 <User size={14} />
                                 <span className="user-name">{user.username || user.email?.split("@")[0]}</span>
                             </div>
                             <button onClick={handleLogout} className="logout-btn" title="Sign out">
-                                <LogOut size={15} />
+                                <LogOut size={14} />
                                 <span className="logout-text">Exit</span>
                             </button>
                         </div>
                     ) : (
                         <div className="auth-buttons">
                             <Link to="/login" className="btn-secondary btn-sm">Log In</Link>
-                            <Link to="/register" className="btn-primary btn-sm">Join Free</Link>
+                            <Link to="/register" className="btn-primary btn-sm">Get Started</Link>
                         </div>
                     )}
                 </div>

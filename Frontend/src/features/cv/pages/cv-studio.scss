@@ -5,12 +5,13 @@
 }
 
 .studio-subbar {
-  background: rgba(10, 14, 22, 0.7);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 10px 24px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 28px;
 
   .subbar-content {
-    max-width: 1440px;
+    max-width: 1560px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -27,8 +28,9 @@
     .studio-doc-name {
       font-family: var(--font-display);
       font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffffff;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a0a0a;
       margin: 0;
     }
   }
@@ -39,8 +41,9 @@
     gap: 10px;
 
     .btn-saved {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      box-shadow: 0 4px 18px rgba(5, 150, 105, 0.4);
+      background: #0a0a0a;
+      border-color: #0a0a0a;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
   }
 }
@@ -50,7 +53,7 @@
   max-width: 1560px;
   width: 100%;
   margin: 0 auto;
-  padding: 24px;
+  padding: 24px 28px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
@@ -67,8 +70,8 @@
 
 .editor-column {
   position: sticky;
-  top: 90px;
-  max-height: calc(100vh - 120px);
+  top: 86px;
+  max-height: calc(100vh - 116px);
   overflow-y: auto;
   padding-right: 4px;
 
@@ -87,85 +90,6 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-  }
-
-  .preview-toolbar {
-    background: rgba(14, 18, 28, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-lg);
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-
-    .template-switcher-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      max-width: 60%;
-      padding-bottom: 2px;
-
-      &::-webkit-scrollbar {
-        height: 3px;
-      }
-
-      .pill-btn {
-        font-family: var(--font-body);
-        font-size: 0.76rem;
-        padding: 5px 10px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.05);
-        color: #94a3b8;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        white-space: nowrap;
-        transition: all 0.2s ease;
-
-        &:hover {
-          color: #ffffff;
-          background: rgba(255, 255, 255, 0.1);
-        }
-
-        &--active {
-          background: rgba(16, 185, 129, 0.15);
-          color: #34d399;
-          border-color: rgba(16, 185, 129, 0.4);
-          font-weight: 600;
-        }
-      }
-    }
-
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-
-      .zoom-controls {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 999px;
-        padding: 4px 8px;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: #94a3b8;
-
-        button {
-          color: #e2e8f0;
-          display: flex;
-          align-items: center;
-          padding: 2px;
-          border-radius: 4px;
-
-          &:hover {
-            color: #10b981;
-          }
-        }
-      }
-    }
   }
 
   .cv-scroll-area {

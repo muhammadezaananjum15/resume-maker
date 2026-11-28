@@ -2,11 +2,11 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(7, 9, 14, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 13px 28px;
 }
 
 .navbar-container {
@@ -15,150 +15,80 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
 }
 
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
 
   .brand-icon-wrap {
-    position: relative;
-    width: 36px;
-    height: 36px;
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
-    border: 1px solid rgba(16, 185, 129, 0.4);
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(180deg, #18181b 0%, #0a0a0a 100%);
+    border: 1px solid #0a0a0a;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #10b981;
-
-    .brand-glow {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
-      border-radius: inherit;
-      filter: blur(4px);
-    }
+    color: #ffffff;
+    box-shadow: var(--shadow-blue-inset), 0 4px 12px rgba(0, 0, 0, 0.25);
   }
 
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .brand-badge {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: #10b981;
-    }
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0a0a0a;
   }
-}
-
-.db-status-pill {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: #94a3b8;
-
-  .db-icon {
-    color: #10b981;
-  }
-
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 8px #10b981;
-    animation: pulse 2s infinite;
-  }
-
-  .highlight-db {
-    color: #f1f5f9;
-    font-weight: 600;
-  }
-
-  @media (max-width: 900px) {
-    display: none;
-  }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 4px 6px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 4px;
+  border-radius: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
 
   .nav-item {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 7px 14px;
-    border-radius: 999px;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 100px;
     font-size: 0.85rem;
     font-weight: 500;
-    color: #94a3b8;
-    transition: all 0.2s ease;
+    letter-spacing: -0.01em;
+    color: var(--color-muted);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     text-decoration: none;
 
     .nav-item-icon {
       display: flex;
       align-items: center;
+      opacity: 0.75;
     }
 
     &:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
+      color: #0a0a0a;
+      background: rgba(255, 255, 255, 0.55);
     }
 
     &--active {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.1);
+      color: #0a0a0a;
+      background: #ffffff;
       font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
       .nav-item-icon {
-        color: #10b981;
-      }
-
-      .nav-item-indicator {
-        position: absolute;
-        bottom: -2px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 12px;
-        height: 2px;
-        background: #10b981;
-        border-radius: 2px;
-        box-shadow: 0 0 8px #10b981;
+        color: #0a0a0a;
+        opacity: 1;
       }
     }
   }
@@ -171,27 +101,24 @@
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 
   .user-profile-menu {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 
-    .user-avatar-badge {
+    .user-avatar-chip {
       display: flex;
       align-items: center;
       gap: 7px;
       padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      color: #e2e8f0;
-      font-size: 0.82rem;
+      color: #0a0a0a;
+      font-size: 0.85rem;
 
       .user-name {
-        font-weight: 600;
-        max-width: 120px;
+        font-weight: 500;
+        max-width: 130px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -202,19 +129,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.2);
-      border-radius: 999px;
-      color: #f87171;
+      padding: 6px 13px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 100px;
+      color: var(--color-muted);
       font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
 
       &:hover {
-        background: rgba(239, 68, 68, 0.2);
-        color: #fca5a5;
-        border-color: rgba(239, 68, 68, 0.35);
+        background: rgba(225, 29, 72, 0.08);
+        color: #e11d48;
+        border-color: rgba(225, 29, 72, 0.25);
       }
     }
   }
@@ -223,10 +151,5 @@
     display: flex;
     align-items: center;
     gap: 8px;
-
-    .btn-sm {
-      padding: 7px 14px;
-      font-size: 0.82rem;
-    }
   }
 }

@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Navbar from '../../cv/components/Navbar';
 import '../style/interview.scss';
 import { useInterview } from '../hooks/useInterview.js';
-import { useNavigate, useParams, Link } from 'react-router';
-import { Terminal, MessageSquare, Calendar, Download, Sparkles, ChevronDown, CheckCircle2, ArrowRight } from 'lucide-react';
+import { useParams, Link } from 'react-router';
+import { Terminal, MessageSquare, Calendar, Sparkles, ChevronDown } from 'lucide-react';
 import gsap from 'gsap';
 
 const NAV_ITEMS = [
@@ -17,7 +17,7 @@ const QuestionCard = ({ item, index }) => {
     return (
         <div className={`q-card glass-panel ${open ? 'q-card--open' : ''}`}>
             <div className='q-card__header' onClick={() => setOpen(o => !o)}>
-                <span className='q-card__index'>Q0{index + 1}</span>
+                <span className='q-card__index'>0{index + 1}</span>
                 <p className='q-card__question'>{item.question}</p>
                 <span className={`q-card__chevron ${open ? 'q-card__chevron--open' : ''}`}>
                     <ChevronDown size={16} />
@@ -26,11 +26,11 @@ const QuestionCard = ({ item, index }) => {
             {open && (
                 <div className='q-card__body'>
                     <div className='q-card__section'>
-                        <span className='q-card__tag q-card__tag--intention'>Interviewer Intention</span>
+                        <span className='q-card__label'>Interviewer Intention</span>
                         <p>{item.intention}</p>
                     </div>
                     <div className='q-card__section'>
-                        <span className='q-card__tag q-card__tag--answer'>Model Answer & Key Points</span>
+                        <span className='q-card__label q-card__label--answer'>Model Answer & Key Points</span>
                         <p>{item.answer}</p>
                     </div>
                 </div>
@@ -42,7 +42,7 @@ const QuestionCard = ({ item, index }) => {
 const RoadMapDay = ({ day }) => (
     <div className='roadmap-day glass-panel'>
         <div className='roadmap-day__header'>
-            <span className='roadmap-day__badge'>Day {day.day}</span>
+            <span className='roadmap-day__day'>Day {day.day}</span>
             <h3 className='roadmap-day__focus'>{day.focus}</h3>
         </div>
         <ul className='roadmap-day__tasks'>
@@ -58,7 +58,7 @@ const RoadMapDay = ({ day }) => (
 
 const Interview = () => {
     const [activeNav, setActiveNav] = useState('technical');
-    const { report, getReportById, loading, getResumePdf } = useInterview();
+    const { report, getReportById, loading } = useInterview();
     const { interviewId } = useParams();
     const pageRef = useRef(null);
 
@@ -72,8 +72,8 @@ const Interview = () => {
         if (!loading && report) {
             gsap.fromTo(
                 ".interview-main",
-                { opacity: 0, y: 20 },
-                { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
+                { opacity: 0, y: 20, filter: "blur(8px)" },
+                { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power3.out" }
             );
         }
     }, [loading, report, activeNav]);
@@ -89,19 +89,15 @@ const Interview = () => {
         );
     }
 
-    const scoreColor =
-        report.matchScore >= 80 ? 'score--high' :
-            report.matchScore >= 60 ? 'score--mid' : 'score--low';
-
     return (
         <div ref={pageRef} className='interview-page bg-grid-pattern'>
             <Navbar />
 
             <div className='interview-layout'>
-                {/* ── Left Navigation ── */}
+                {/* Left Navigation */}
                 <nav className='interview-nav no-print'>
                     <div className="nav-content">
-                        <p className='interview-nav__label'>Report Sections</p>
+                        <p className='interview-nav__label'>Sections</p>
                         {NAV_ITEMS.map(item => (
                             <button
                                 key={item.id}
@@ -115,7 +111,7 @@ const Interview = () => {
 
                         <div className="cv-studio-shortcut">
                             <p className="shortcut-title">Tailor Your CV</p>
-                            <p className="shortcut-desc">Choose from 10 CV templates stored in MongoDB.</p>
+                            <p className="shortcut-desc">Explore 10 high-craft CV architectures.</p>
                             <Link to="/cv-studio" className="btn-primary btn-sm">
                                 <Sparkles size={14} /> Open CV Studio
                             </Link>
@@ -123,12 +119,10 @@ const Interview = () => {
                     </div>
                 </nav>
 
-                {/* ── Main Content Area ── */}
+                {/* Main Content Area */}
                 <main className='interview-main'>
-                    {/* Header banner */}
                     <div className='interview-header-card glass-panel'>
                         <div>
-                            <span className="sys-tag">ANALYSIS COMPLETE</span>
                             <h1 className='report-job-title'>{report.title || "Interview Strategy Report"}</h1>
                             <p className='report-date'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
                         </div>
@@ -138,12 +132,11 @@ const Interview = () => {
                         </div>
                     </div>
 
-                    {/* Technical Questions Tab */}
                     {activeNav === 'technical' && (
                         <div className='questions-section'>
                             <div className='section-heading-wrap'>
                                 <h2>High-Probability Technical Questions</h2>
-                                <p>Anticipate the technical deep-dives and demonstrate conceptual rigor.</p>
+                                <p>Anticipate technical deep-dives and demonstrate architectural clarity.</p>
                             </div>
                             <div className='questions-list'>
                                 {(report.technicalQuestions || []).map((q, idx) => (
@@ -153,12 +146,11 @@ const Interview = () => {
                         </div>
                     )}
 
-                    {/* Behavioral Questions Tab */}
                     {activeNav === 'behavioral' && (
                         <div className='questions-section'>
                             <div className='section-heading-wrap'>
                                 <h2>Behavioral & Leadership Scenarios</h2>
-                                <p>Master the STAR approach and align your personal narrative with company values.</p>
+                                <p>Structure your narrative using the STAR framework.</p>
                             </div>
                             <div className='questions-list'>
                                 {(report.behavioralQuestions || []).map((q, idx) => (
@@ -168,12 +160,11 @@ const Interview = () => {
                         </div>
                     )}
 
-                    {/* Roadmap Tab */}
                     {activeNav === 'roadmap' && (
                         <div className='roadmap-section'>
                             <div className='section-heading-wrap'>
-                                <h2>Day-by-Day Preparation Roadmap</h2>
-                                <p>Structured curriculum to eliminate skill gaps and maximize interview readiness.</p>
+                                <h2>Preparation Roadmap</h2>
+                                <p>Structured milestones to close skill gaps and sharpen execution.</p>
                             </div>
                             <div className='roadmap-grid'>
                                 {(report.preparationPlan || []).map((day, idx) => (

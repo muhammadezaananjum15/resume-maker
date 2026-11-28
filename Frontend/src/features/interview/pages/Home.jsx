@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Navbar from '../../cv/components/Navbar';
 import { useInterview } from '../hooks/useInterview.js';
 import { useNavigate, Link } from 'react-router';
-import { Sparkles, BrainCircuit, Upload, FileText, ArrowRight, Zap, Target, CheckCircle2 } from 'lucide-react';
+import { Sparkles, BrainCircuit, Upload, ArrowRight, Zap, Target } from 'lucide-react';
 import gsap from 'gsap';
 import '../style/home.scss';
 
@@ -25,14 +25,14 @@ const Home = () => {
     useEffect(() => {
         const ctx = gsap.context(() => {
             gsap.fromTo(
-                ".page-header",
-                { y: 30, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
+                ".page-header > *",
+                { y: 24, opacity: 0, filter: "blur(10px)" },
+                { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.85, stagger: 0.1, ease: "power3.out" }
             );
             gsap.fromTo(
                 ".interview-card",
-                { y: 40, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8, delay: 0.15, ease: "power3.out" }
+                { y: 36, opacity: 0, filter: "blur(10px)" },
+                { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.9, delay: 0.22, ease: "power3.out" }
             );
         }, pageRef);
 
@@ -68,10 +68,10 @@ const Home = () => {
                 <Navbar />
                 <div className="loader-box">
                     <div className="pulsing-brain">
-                        <BrainCircuit size={48} className="brain-svg" />
+                        <BrainCircuit size={44} className="brain-svg" />
                     </div>
-                    <h1>Generating Your AI Interview Strategy...</h1>
-                    <p>Synthesizing technical questions, behavioral nuances, and preparation timeline.</p>
+                    <h1>Synthesizing Interview Strategy...</h1>
+                    <p>Mapping technical questions, behavioral nuances, and preparation milestones.</p>
                 </div>
             </main>
         );
@@ -81,27 +81,22 @@ const Home = () => {
         <div ref={pageRef} className='home-page bg-grid-pattern'>
             <Navbar />
 
-            {/* Quick Hero Banner with GSAP & Dua Fatima Khan typography */}
             <div className="home-container">
                 <header className='page-header'>
-                    <span className="sys-tag">
-                        <BrainCircuit size={13} />
-                        [04 // STRATEGY ENGINE]
-                    </span>
                     <h1 className="hero-heading">
-                        Design Your Winning <span className='gradient-text-emerald'>Interview Strategy</span>
+                        Design Your Winning <span className='gradient-text-microdose'>Interview Strategy</span>
                     </h1>
                     <p className="hero-subtext">
-                        Analyze job requirements against your unique profile to generate tailored technical drills, behavioral answers, and day-by-day roadmaps.
+                        Analyze job requirements against your profile to generate tailored technical drills, behavioral frameworks, and day-by-day preparation plans.
                     </p>
                     <div className="banner-links">
                         <Link to="/cv-studio" className="btn-secondary btn-sm">
-                            <Sparkles size={14} /> Open CV Studio & 10 Templates
+                            <Sparkles size={14} /> Open CV Studio
                         </Link>
                     </div>
                 </header>
 
-                {/* Main Card */}
+                {/* Main Bento Card */}
                 <div className='interview-card glass-panel'>
                     <div className='interview-card__body'>
 
@@ -109,16 +104,15 @@ const Home = () => {
                         <div className='panel panel--left'>
                             <div className='panel__header'>
                                 <span className='panel__icon'>
-                                    <Target size={18} />
+                                    <Target size={17} />
                                 </span>
                                 <h2>Target Job Description</h2>
-                                <span className='badge badge--required'>Required</span>
                             </div>
                             <textarea
                                 value={jobDescription}
                                 onChange={(e) => setJobDescription(e.target.value)}
                                 className='panel__textarea'
-                                placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
+                                placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer requires proficiency in React, TypeScript, and large-scale system design...'`}
                                 maxLength={5000}
                             />
                             <div className='char-counter'>{jobDescription.length} / 5000 chars</div>
@@ -131,20 +125,17 @@ const Home = () => {
                         <div className='panel panel--right'>
                             <div className='panel__header'>
                                 <span className='panel__icon'>
-                                    <Sparkles size={18} />
+                                    <Sparkles size={17} />
                                 </span>
                                 <h2>Your Profile & Background</h2>
                             </div>
 
                             {/* Upload Resume */}
                             <div className='upload-section'>
-                                <label className='section-label'>
-                                    Upload Resume
-                                    <span className='badge badge--best'>Best Results</span>
-                                </label>
+                                <label className='section-label'>Upload Resume</label>
                                 <label className={`dropzone ${fileName ? "dropzone--active" : ""}`} htmlFor='resume'>
                                     <span className='dropzone__icon'>
-                                        <Upload size={24} />
+                                        <Upload size={22} />
                                     </span>
                                     <p className='dropzone__title'>
                                         {fileName ? `Attached: ${fileName}` : "Click to upload or drag & drop"}
@@ -174,7 +165,7 @@ const Home = () => {
                                     id='selfDescription'
                                     name='selfDescription'
                                     className='panel__textarea panel__textarea--short'
-                                    placeholder="Briefly describe your experience, core tech stack, and notable wins if you don't have a PDF ready..."
+                                    placeholder="Briefly describe your experience, core tech stack, and notable wins..."
                                 />
                             </div>
 
@@ -183,19 +174,19 @@ const Home = () => {
                                 <span className='info-box__icon'>
                                     <Zap size={15} />
                                 </span>
-                                <p>Either a <strong>Resume</strong> or a <strong>Self Description</strong> is required to generate a personalized plan.</p>
+                                <p>Provide either a <strong>Resume</strong> or a <strong>Self Description</strong> to generate a personalized plan.</p>
                             </div>
                         </div>
                     </div>
 
                     {/* Card Footer */}
                     <div className='interview-card__footer'>
-                        <span className='footer-info'>AI-Powered Strategy Generation &bull; Stored in MongoDB</span>
+                        <span className='footer-info'>AI-Powered Strategy Engine</span>
                         <button
                             onClick={handleGenerateReport}
                             className='btn-primary generate-btn'>
                             <Sparkles size={16} />
-                            Generate My Interview Strategy
+                            Generate Interview Strategy
                         </button>
                     </div>
                 </div>
@@ -204,8 +195,7 @@ const Home = () => {
                 {reports && reports.length > 0 && (
                     <section className='recent-reports'>
                         <div className="section-title-wrap">
-                            <h2>My Recent Interview Plans</h2>
-                            <span className="sys-tag">SAVED IN DB</span>
+                            <h2>Recent Interview Plans</h2>
                         </div>
                         <ul className='reports-list'>
                             {reports.map(report => (
