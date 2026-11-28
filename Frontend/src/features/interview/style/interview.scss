@@ -1,0 +1,393 @@
+// ── Synapse Interview Report Page Styles ─────────────────────────────────────
+
+// ── Page Shell ────────────────────────────────────────────────────────────────
+.interview-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+// ── Layout ────────────────────────────────────────────────────────────────────
+.interview-layout {
+    display: flex;
+    flex: 1;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    gap: 24px;
+    align-items: flex-start;
+
+    @media (max-width: 900px) {
+        flex-direction: column;
+    }
+}
+
+// ── Left Navigation Sidebar ───────────────────────────────────────────────────
+.interview-nav {
+    width: 240px;
+    flex-shrink: 0;
+    background: rgba(14, 18, 28, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-lg);
+    padding: 20px 14px;
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 80px;
+
+    .nav-content {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        padding: 0 8px;
+        margin-bottom: 8px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: left;
+
+        &__icon {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        &--active {
+            color: #ffffff;
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+            font-weight: 700;
+
+            .interview-nav__icon {
+                color: var(--accent-primary);
+            }
+        }
+    }
+
+    .cv-studio-shortcut {
+        margin-top: 24px;
+        padding: 14px;
+        background: rgba(16, 185, 129, 0.06);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+
+        .shortcut-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .shortcut-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 900px) {
+        width: 100%;
+        position: static;
+        .nav-content {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+    }
+}
+
+// ── Main Content Area ─────────────────────────────────────────────────────────
+.interview-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+// ── Header Card ───────────────────────────────────────────────────────────────
+.interview-header-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    flex-wrap: wrap;
+
+    .report-job-title {
+        font-family: var(--font-display);
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 8px 0 4px 0;
+        letter-spacing: -0.02em;
+    }
+
+    .report-date {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin: 0;
+    }
+
+    .report-score-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: var(--radius-lg);
+        padding: 14px 20px;
+        min-width: 100px;
+
+        .score-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: #34d399;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #34d399;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+    }
+}
+
+// ── Section Heading ───────────────────────────────────────────────────────────
+.section-heading-wrap {
+    h2 {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 4px 0;
+    }
+
+    p {
+        font-size: 0.86rem;
+        color: var(--text-secondary);
+        margin: 0;
+    }
+}
+
+.questions-section,
+.roadmap-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+// ── Question Cards ─────────────────────────────────────────────────────────────
+.questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.q-card {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    transition: all 0.25s ease;
+
+    &--open {
+        border-color: rgba(16, 185, 129, 0.25);
+        box-shadow: 0 4px 20px rgba(16, 185, 129, 0.08);
+    }
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+    }
+
+    &__index {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-primary);
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        padding: 2px 7px;
+        border-radius: 4px;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    &__question {
+        flex: 1;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #f1f5f9;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    &__chevron {
+        display: flex;
+        flex-shrink: 0;
+        color: var(--text-muted);
+        transition: transform 0.3s ease;
+        margin-top: 2px;
+
+        &--open {
+            transform: rotate(180deg);
+            color: var(--accent-primary);
+        }
+    }
+
+    &__body {
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    &__section {
+        padding: 14px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.65;
+            margin: 0;
+        }
+    }
+
+    &__tag {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 2px 8px;
+        border-radius: 4px;
+
+        &--intention {
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+        }
+
+        &--answer {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+    }
+}
+
+// ── Roadmap Grid ──────────────────────────────────────────────────────────────
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.roadmap-day {
+    padding: 18px;
+    border-radius: var(--radius-md);
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    &__badge {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent-primary);
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        padding: 3px 8px;
+        border-radius: 4px;
+        white-space: nowrap;
+    }
+
+    &__focus {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+    }
+
+    &__tasks {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+    }
+
+    &__bullet {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-primary);
+        flex-shrink: 0;
+        margin-top: 6px;
+    }
+}

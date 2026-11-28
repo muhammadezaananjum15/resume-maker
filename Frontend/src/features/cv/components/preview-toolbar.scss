@@ -1,0 +1,106 @@
+/* Preview wrapper styles for resume toolbar + scroll area */
+.preview-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.preview-toolbar {
+    background: rgba(14, 18, 28, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.template-switcher-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 55%;
+    padding-bottom: 2px;
+
+    &::-webkit-scrollbar { height: 3px; }
+}
+
+.pill-btn {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    &--active {
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border-color: rgba(16, 185, 129, 0.4);
+        font-weight: 600;
+    }
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+
+    button {
+        color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        padding: 2px;
+        border-radius: 4px;
+        background: none;
+        border: none;
+        cursor: pointer;
+
+        &:hover { color: #10b981; }
+    }
+}
+
+.cv-scroll-area {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 40px 0;
+    min-height: 400px;
+
+    &::-webkit-scrollbar { height: 5px; }
+}
+
+.preview-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
