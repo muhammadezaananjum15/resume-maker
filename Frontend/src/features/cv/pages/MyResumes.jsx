@@ -75,7 +75,7 @@ const MyResumes = () => {
             } else {
                 navigate("/cv-studio");
             }
-        } catch (err) {
+        } catch {
             navigate("/cv-studio");
         }
     };

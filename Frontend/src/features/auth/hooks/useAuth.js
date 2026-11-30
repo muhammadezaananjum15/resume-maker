@@ -44,7 +44,7 @@ export const useAuth = () => {
         try {
             await logout()
             setUser(null)
-        } catch (err) {
+        } catch {
             // Silently handle logout failure
         } finally {
             setLoading(false)
@@ -58,14 +58,14 @@ export const useAuth = () => {
                 if (data && data.user) {
                     setUser(data.user)
                 }
-            } catch (err) {
+            } catch {
                 // Not logged in — that's fine
             } finally {
                 setLoading(false)
             }
         }
         getAndSetUser()
-    }, [])
+    }, [setLoading, setUser])
 
     return { user, loading, handleRegister, handleLogin, handleLogout }
 }

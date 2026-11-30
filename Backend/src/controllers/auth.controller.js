@@ -42,9 +42,11 @@ async function registerUserController(req, res) {
         { expiresIn: "1d" }
     )
 
+    const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === "production")
     res.cookie("token", token, {
         httpOnly: true,
         sameSite: "lax",
+        secure: isProd,
         maxAge: 24 * 60 * 60 * 1000
     })
 
@@ -91,9 +93,11 @@ async function loginUserController(req, res) {
         { expiresIn: "1d" }
     )
 
+    const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === "production")
     res.cookie("token", token, {
         httpOnly: true,
         sameSite: "lax",
+        secure: isProd,
         maxAge: 24 * 60 * 60 * 1000
     })
     res.status(200).json({
@@ -119,7 +123,8 @@ async function logoutUserController(req, res) {
         await tokenBlacklistModel.create({ token })
     }
 
-    res.clearCookie("token", { httpOnly: true, sameSite: "lax" })
+    const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === "production")
+    res.clearCookie("token", { httpOnly: true, sameSite: "lax", secure: isProd })
 
     res.status(200).json({
         message: "User logged out successfully"

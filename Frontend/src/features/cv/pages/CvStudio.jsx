@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router";
 import Navbar from "../components/Navbar";
 import ResumeEditor from "../components/ResumeEditor";
 import ResumePreview from "../components/ResumePreview";
-import { getResumeById, createResume, updateResume, getTemplates } from "../services/cv.api";
+import { getResumeById, createResume, updateResume } from "../services/cv.api";
 import { SAMPLE_RESUME } from "../services/sampleResume";
 import { Save, Check } from "lucide-react";
 import confetti from "canvas-confetti";
@@ -15,7 +15,6 @@ const CvStudio = () => {
     const navigate = useNavigate();
 
     const [resume, setResume] = useState(SAMPLE_RESUME);
-    const [templates, setTemplates] = useState([]);
     const [selectedTemplateId, setSelectedTemplateId] = useState("obsidian-minimalist");
     const [saving, setSaving] = useState(false);
     const [savedSuccess, setSavedSuccess] = useState(false);
@@ -25,15 +24,10 @@ const CvStudio = () => {
     const editorColRef = useRef(null);
     const previewColRef = useRef(null);
 
-    // Initial load: fetch templates from MongoDB and resume if ID provided
+    // Initial load: fetch resume from MongoDB if ID provided
     useEffect(() => {
         const init = async () => {
             try {
-                const tmplRes = await getTemplates();
-                if (tmplRes.templates) {
-                    setTemplates(tmplRes.templates);
-                }
-
                 if (id) {
                     const res = await getResumeById(id);
                     if (res.resume) {

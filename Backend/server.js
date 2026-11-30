@@ -7,8 +7,13 @@ require("dotenv").config()
 const app = require("./src/app")
 const connectToDB = require("./src/config/database")
 
-connectToDB()
+// Start HTTP server only when running locally (not inside Vercel serverless)
+if (!process.env.VERCEL && require.main === module) {
+    connectToDB()
+    const port = process.env.PORT || 3000
+    app.listen(port, () => {
+        console.log(`Server is running on port ${port}`)
+    })
+}
 
-app.listen(3000, () => {
-    console.log("Server is running on port 3000")
-})
+module.exports = app

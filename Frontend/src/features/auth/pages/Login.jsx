@@ -31,7 +31,7 @@ const Login = () => {
             await handleLogin({ email, password });
             navigate('/cv-studio');
         } catch (err) {
-            setErrorMsg("Invalid credentials. Please verify your details.");
+            setErrorMsg(err?.response?.data?.message || "Invalid credentials. Please verify your details.");
         }
     };
 

@@ -20,7 +20,7 @@ const Home = () => {
         if (getReports) {
             getReports();
         }
-    }, []);
+    }, [getReports]);
 
     useEffect(() => {
         const ctx = gsap.context(() => {

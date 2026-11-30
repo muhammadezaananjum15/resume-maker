@@ -66,7 +66,7 @@ const Interview = () => {
         if (interviewId) {
             getReportById(interviewId);
         }
-    }, [interviewId]);
+    }, [interviewId, getReportById]);
 
     useEffect(() => {
         if (!loading && report) {

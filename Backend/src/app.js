@@ -1,11 +1,13 @@
 const express = require("express")
 const cookieParser = require("cookie-parser")
 const cors = require("cors")
+const connectToDB = require("./config/database")
 
 const app = express()
 
 app.use(express.json())
 app.use(cookieParser())
+
 const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
@@ -17,9 +19,12 @@ const allowedOrigins = [
 
 app.use(cors({
     origin: function (origin, callback) {
-        // allow requests with no origin (mobile apps, curl, Postman)
         if (!origin) return callback(null, true)
-        if (allowedOrigins.includes(origin)) {
+        if (
+            allowedOrigins.includes(origin) ||
+            origin.endsWith(".vercel.app") ||
+            (process.env.VERCEL_URL && origin === `https://${process.env.VERCEL_URL}`)
+        ) {
             return callback(null, true)
         }
         return callback(new Error("Not allowed by CORS"))
@@ -27,17 +32,24 @@ app.use(cors({
     credentials: true
 }))
 
+// Ensure MongoDB is connected on serverless cold starts
+app.use(async (req, res, next) => {
+    try {
+        await connectToDB()
+        next()
+    } catch (err) {
+        res.status(500).json({ message: "Database connection failed" })
+    }
+})
+
 /* require all the routes here */
 const authRouter = require("./routes/auth.routes")
 const interviewRouter = require("./routes/interview.routes")
 const cvRouter = require("./routes/cv.routes")
 
-
 /* using all the routes here */
 app.use("/api/auth", authRouter)
 app.use("/api/interview", interviewRouter)
 app.use("/api/cv", cvRouter)
-
-
 
 module.exports = app

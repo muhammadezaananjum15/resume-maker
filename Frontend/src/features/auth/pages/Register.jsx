@@ -32,7 +32,7 @@ const Register = () => {
             await handleRegister({ username, email, password });
             navigate("/cv-studio");
         } catch (err) {
-            setErrorMsg("Registration failed. Please check details or try another email.");
+            setErrorMsg(err?.response?.data?.message || "Registration failed. Please check details or try another email.");
         }
     };
 
