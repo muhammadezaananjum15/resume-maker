@@ -16,18 +16,26 @@ const allowedOrigins = [
     "http://127.0.0.1:5173",
     "http://127.0.0.1:5174"
 ]
+const configuredFrontendOrigins = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)
 
 app.use(cors({
     origin: function (origin, callback) {
         if (!origin) return callback(null, true)
         if (
             allowedOrigins.includes(origin) ||
+            configuredFrontendOrigins.includes(origin) ||
             origin.endsWith(".vercel.app") ||
             (process.env.VERCEL_URL && origin === `https://${process.env.VERCEL_URL}`)
         ) {
             return callback(null, true)
         }
-        return callback(new Error("Not allowed by CORS"))
+        // Do not turn an unconfigured origin into a server error. Same-origin
+        // requests need no CORS headers; cross-origin browsers will still block
+        // access unless the origin is explicitly allowed above.
+        return callback(null, false)
     },
     credentials: true
 }))
@@ -38,6 +46,7 @@ app.use(async (req, res, next) => {
         await connectToDB()
         next()
     } catch (err) {
+        console.error("Database connection failed:", err.message)
         res.status(500).json({ message: "Database connection failed" })
     }
 })

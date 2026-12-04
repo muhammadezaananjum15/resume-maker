@@ -1,9 +1,11 @@
 // Force IPv4 DNS before any other requires
 const dns = require("dns")
+const path = require("path")
 dns.setDefaultResultOrder("ipv4first")
-try { dns.setServers(["8.8.8.8", "1.1.1.1"]) } catch (e) {}
 
-require("dotenv").config()
+// Resolve the backend's .env relative to this file, so startup works whether
+// the command is run from the repository root or the Backend directory.
+require("dotenv").config({ path: path.join(__dirname, ".env") })
 const app = require("./src/app")
 const connectToDB = require("./src/config/database")
 

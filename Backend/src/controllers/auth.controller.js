@@ -18,6 +18,14 @@ async function registerUserController(req, res) {
         })
     }
 
+    // Check auth configuration before creating the account. Otherwise a missing
+    // JWT_SECRET leaves a saved user behind even though registration returns 500.
+    if (!process.env.JWT_SECRET) {
+        return res.status(503).json({
+            message: "Account creation is unavailable because server authentication is not configured. Please contact the site administrator."
+        })
+    }
+
     const isUserAlreadyExists = await userModel.findOne({
         $or: [ { username }, { email } ]
     })
@@ -70,6 +78,12 @@ async function registerUserController(req, res) {
 async function loginUserController(req, res) {
 
     const { email, password } = req.body
+
+    if (!process.env.JWT_SECRET) {
+        return res.status(503).json({
+            message: "Sign in is unavailable because server authentication is not configured. Please contact the site administrator."
+        })
+    }
 
     const user = await userModel.findOne({ email })
 
