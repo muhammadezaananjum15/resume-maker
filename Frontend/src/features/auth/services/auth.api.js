@@ -9,6 +9,14 @@ export async function register({ username, email, password }) {
     const response = await api.post('/api/auth/register', {
         username, email, password
     })
+
+    // A frontend-only Vercel project can rewrite /api/* to index.html and
+    // return HTTP 200. Treat that as a deployment routing error instead of
+    // letting the UI report an unhelpful generic registration failure.
+    if (!response.data || typeof response.data !== "object" || !response.data.user) {
+        throw new Error("The account service is not connected. Please try again later.")
+    }
+
     return response.data
 }
 
