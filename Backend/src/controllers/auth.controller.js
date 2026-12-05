@@ -2,6 +2,7 @@ const userModel = require("../models/user.model")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
+const { isDuplicateKeyError } = require("../utils/mongo-errors")
 
 /**
  * @name registerUserController
@@ -10,12 +11,24 @@ const tokenBlacklistModel = require("../models/blacklist.model")
  */
 async function registerUserController(req, res) {
 
-    const { username, email, password } = req.body
+    const username = typeof req.body?.username === "string" ? req.body.username.trim().toLowerCase() : ""
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : ""
+    const password = typeof req.body?.password === "string" ? req.body.password : ""
 
     if (!username || !email || !password) {
         return res.status(400).json({
             message: "Please provide username, email and password"
         })
+    }
+
+    if (username.length < 3 || username.length > 32) {
+        return res.status(400).json({ message: "Username must be between 3 and 32 characters" })
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+        return res.status(400).json({ message: "Please provide a valid email address" })
+    }
+    if (password.length < 8 || password.length > 128) {
+        return res.status(400).json({ message: "Password must be between 8 and 128 characters" })
     }
 
     // Check auth configuration before creating the account. Otherwise a missing
@@ -26,23 +39,21 @@ async function registerUserController(req, res) {
         })
     }
 
-    const isUserAlreadyExists = await userModel.findOne({
-        $or: [ { username }, { email } ]
-    })
-
-    if (isUserAlreadyExists) {
-        return res.status(400).json({
-            message: "Account already exists with this email address or username"
-        })
-    }
-
     const hash = await bcrypt.hash(password, 10)
 
-    const user = await userModel.create({
-        username,
-        email,
-        password: hash
-    })
+    let user
+    try {
+        // The unique database indexes handle simultaneous requests safely; a
+        // find-then-create check alone can race under concurrent registration.
+        user = await userModel.create({ username, email, password: hash })
+    } catch (err) {
+        if (isDuplicateKeyError(err)) {
+            return res.status(409).json({
+                message: "Account already exists with this email address or username"
+            })
+        }
+        throw err
+    }
 
     const token = jwt.sign(
         { id: user._id, username: user.username },
@@ -77,7 +88,12 @@ async function registerUserController(req, res) {
  */
 async function loginUserController(req, res) {
 
-    const { email, password } = req.body
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : ""
+    const password = typeof req.body?.password === "string" ? req.body.password : ""
+
+    if (!email || !password) {
+        return res.status(400).json({ message: "Please provide email and password" })
+    }
 
     if (!process.env.JWT_SECRET) {
         return res.status(503).json({

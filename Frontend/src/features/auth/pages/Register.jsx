@@ -69,7 +69,9 @@ const Register = () => {
                             type="text"
                             id="username"
                             name='username'
-                            placeholder='alexrivera'
+                            placeholder='alexrivera (min 3 characters)'
+                            minLength={3}
+                            maxLength={32}
                             required
                         />
                     </div>
@@ -93,7 +95,9 @@ const Register = () => {
                             type="password"
                             id="password"
                             name='password'
-                            placeholder='Create a secure password'
+                            placeholder='Minimum 8 characters'
+                            minLength={8}
+                            maxLength={128}
                             required
                         />
                     </div>

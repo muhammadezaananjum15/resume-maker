@@ -2,6 +2,7 @@ const express = require("express")
 const cookieParser = require("cookie-parser")
 const cors = require("cors")
 const connectToDB = require("./config/database")
+const { isDuplicateKeyError } = require("./utils/mongo-errors")
 
 const app = express()
 
@@ -40,6 +41,16 @@ app.use(cors({
     credentials: true
 }))
 
+// Liveness endpoint remains reachable while MongoDB is restarting, so a
+// hosting platform can tell the API process itself is still serving traffic.
+app.get("/api/health", (req, res) => {
+    const databaseReady = require("mongoose").connection.readyState === 1
+    res.status(200).json({
+        status: "ok",
+        database: databaseReady ? "connected" : "unavailable"
+    })
+})
+
 // Ensure MongoDB is connected on serverless cold starts
 app.use(async (req, res, next) => {
     try {
@@ -47,7 +58,10 @@ app.use(async (req, res, next) => {
         next()
     } catch (err) {
         console.error("Database connection failed:", err.message)
-        res.status(500).json({ message: "Database connection failed" })
+        res.status(503).json({
+            message: "The database is temporarily unavailable. Please try again shortly.",
+            code: "DATABASE_UNAVAILABLE"
+        })
     }
 })
 
@@ -60,5 +74,18 @@ const cvRouter = require("./routes/cv.routes")
 app.use("/api/auth", authRouter)
 app.use("/api/interview", interviewRouter)
 app.use("/api/cv", cvRouter)
+
+// Express 5 forwards rejected async handlers here. Keep server errors in a
+// predictable JSON shape and avoid returning database/provider details.
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err)
+
+    console.error("Unhandled request error:", err.name || "Error", err.code || "")
+    const status = isDuplicateKeyError(err) ? 409 : 500
+    const message = status === 409
+        ? "A record with those details already exists."
+        : "An unexpected server error occurred. Please try again."
+    res.status(status).json({ message })
+})
 
 module.exports = app
