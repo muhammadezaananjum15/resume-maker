@@ -5,6 +5,7 @@ const connectToDB = require("./config/database")
 const { isDuplicateKeyError } = require("./utils/mongo-errors")
 
 const app = express()
+app.set("trust proxy", 1)
 
 app.use(express.json())
 app.use(cookieParser())
