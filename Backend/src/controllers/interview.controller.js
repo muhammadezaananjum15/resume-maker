@@ -1,5 +1,3 @@
-const pdfParse = require("pdf-parse")
-const { generateInterviewReport, generateResumePdf } = require("../services/ai.service")
 const interviewReportModel = require("../models/interviewReport.model")
 
 
@@ -10,6 +8,10 @@ const interviewReportModel = require("../models/interviewReport.model")
  */
 async function generateInterViewReportController(req, res) {
 
+    // Keep PDF and AI dependencies out of auth/health cold starts. These
+    // packages are only needed when someone submits an interview request.
+    const pdfParse = require("pdf-parse")
+    const { generateInterviewReport } = require("../services/ai.service")
     const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
     const { selfDescription, jobDescription } = req.body
 
@@ -85,6 +87,7 @@ async function generateResumePdfController(req, res) {
 
     const { resume, jobDescription, selfDescription } = interviewReport
 
+    const { generateResumePdf } = require("../services/ai.service")
     const pdfBuffer = await generateResumePdf({ resume, jobDescription, selfDescription })
 
     res.set({
