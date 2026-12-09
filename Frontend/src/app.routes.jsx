@@ -7,6 +7,7 @@ import Interview from "./features/interview/pages/Interview";
 import CvStudio from "./features/cv/pages/CvStudio";
 import TemplatesPage from "./features/cv/pages/TemplatesPage";
 import MyResumes from "./features/cv/pages/MyResumes";
+import Landing from "./features/landing/pages/Landing";
 
 export const router = createBrowserRouter([
     {
@@ -19,6 +20,10 @@ export const router = createBrowserRouter([
     },
     {
         path: "/",
+        element: <Landing />
+    },
+    {
+        path: "/interview-coach",
         element: <Protected><Home /></Protected>
     },
     {

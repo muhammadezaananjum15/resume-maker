@@ -24,7 +24,7 @@ const Navbar = () => {
         { path: "/cv-studio", label: "CV Studio", icon: <FileText size={15} /> },
         { path: "/templates", label: "Templates", icon: <LayoutGrid size={15} /> },
         { path: "/my-resumes", label: "My Resumes", icon: <FolderArchive size={15} /> },
-        { path: "/", label: "Interview Coach", icon: <BrainCircuit size={15} /> },
+        { path: "/interview-coach", label: "Interview Coach", icon: <BrainCircuit size={15} /> },
     ];
 
     return (
